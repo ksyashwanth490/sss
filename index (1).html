@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Silk Sarees — Elegance Woven Through Generations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500&family=Playfair+Display:wght@500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #faf7f0;
+      --cream-2: #f1ebdd;
+      --cream-3: #f6f2e7;
+      --ink: #292522;
+      --muted: #665c52;
+      --maroon: #641e2b;
+      --gold: #b89a60;
+      --line: #ddd3c2;
+      --line-2: #e8e0d0;
+      --white: #ffffff;
+      --serif-display: 'Playfair Display', Georgia, serif;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'Inter', Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans);
+      background: var(--cream);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; border: 0; background: none; }
+
+    .container { width: 100%; max-width: 1224px; margin: 0 auto; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 16px;
+      font-size: 12px; font-weight: 500; letter-spacing: 1.2px; text-transform: uppercase;
+      color: var(--maroon);
+    }
+    .eyebrow::before { content: ""; width: 32px; height: 1px; background: var(--gold); }
+    .heading-xl {
+      font-family: var(--serif-display); font-weight: 500;
+      font-size: 56px; line-height: 64px; letter-spacing: -0.5px; color: var(--ink);
+    }
+    .heading-lg {
+      font-family: var(--serif); font-weight: 500;
+      font-size: 40px; line-height: 48px; letter-spacing: -0.25px; color: var(--ink);
+    }
+    .lead { font-size: 16px; line-height: 26px; color: var(--muted); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 16px 32px; border-radius: 2px;
+      font-size: 13px; font-weight: 500; letter-spacing: 1.3px; text-transform: uppercase;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+      white-space: nowrap;
+    }
+    .btn-primary { background: var(--maroon); color: var(--cream); }
+    .btn-primary:hover { background: #4d1620; }
+    .btn-outline { border: 1px solid var(--maroon); color: var(--maroon); padding: 17px 33px; background: transparent; }
+    .btn-outline:hover { background: var(--maroon); color: var(--cream); }
+    .text-link {
+      display: inline-block; font-size: 13px; font-weight: 500; letter-spacing: 1.3px; text-transform: uppercase;
+      color: var(--ink); border-bottom: 1px solid var(--gold); padding-bottom: 5px;
+    }
+    .img-placeholder {
+      position: relative; overflow: hidden; background: var(--cream-2);
+    }
+
+    /* ---------- 3. HERO ---------- */
+    .hero { background: var(--cream); padding: 64px 108px; }
+    .hero-grid {
+      display: grid; grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: 64px; align-items: center;
+    }
+    .hero-left { grid-column: 1 / span 6; display: flex; flex-direction: column; gap: 24px; }
+    .hero-left h1 { font-family: var(--serif-display); font-weight: 500; font-size: 56px; line-height: 64px; letter-spacing: -0.5px; }
+    .hero-cta { display: flex; align-items: center; gap: 24px; padding-top: 8px; flex-wrap: wrap; }
+    .hero-right { grid-column: 7 / span 6; padding-left: 68px; }
+    .frame {
+      background: var(--cream); border: 1px solid rgba(184,154,96,0.7);
+      padding: 9px; max-width: 512px; width: 100%;
+    }
+    .hero-img { aspect-ratio: 3 / 4; background: linear-gradient(160deg, #7a2a36 0%, #641e2b 35%, #b89a60 100%); }
+    .hero-img::after {
+      content: ""; position: absolute; inset: 0;
+      background: repeating-linear-gradient(90deg, rgba(255,255,255,0.05) 0 2px, transparent 2px 14px);
+    }
+    .hero-badge {
+      position: absolute; left: 16px; bottom: 16px;
+      background: rgba(250,247,240,0.95); border: 1px solid rgba(184,154,96,0.6);
+      padding: 12px 17px 8px; border-radius: 2px;
+      font-size: 11px; font-weight: 500; letter-spacing: 1.1px; text-transform: uppercase; color: var(--ink);
+    }
+
+    /* ---------- BRAND HIGHLIGHTS ---------- */
+    .highlights { background: var(--cream-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 33px 108px; }
+    .highlights-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .highlight { display: flex; align-items: flex-start; gap: 16px; padding: 0 24px 0 0; }
+    .highlight + .highlight { border-left: 1px solid var(--line); padding-left: 25px; }
+    .highlight-icon { width: 24px; height: 24px; color: var(--gold); flex-shrink: 0; margin-top: 2px; }
+    .highlight h3 { font-family: var(--serif); font-weight: 600; font-size: 22px; line-height: 28px; color: var(--ink); margin-bottom: 4px; }
+    .highlight p { font-size: 13px; line-height: 20px; color: var(--muted); letter-spacing: 0.1px; }
+
+    /* ---------- 5. SHOP BY COLLECTION ---------- */
+    .collections { background: var(--cream); padding: 80px 60px; }
+    .section-head { display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; margin-bottom: 48px; }
+    .collections .inner { max-width: 1320px; margin: 0 auto; padding: 0 48px; }
+    .collection-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+    .collection-card {
+      position: relative; aspect-ratio: 3 / 4; overflow: hidden;
+      border: 1px solid var(--line-2); border-radius: 2px; display: flex; flex-direction: column; justify-content: flex-end;
+    }
+    .collection-card .img-placeholder { position: absolute; inset: 0; transition: transform 0.6s ease; }
+    .collection-card:hover .img-placeholder { transform: scale(1.04); }
+    .collection-card .overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(41,37,34,0.9), rgba(41,37,34,0) 50%, rgba(41,37,34,0.3));
+    }
+    .collection-body { position: relative; padding: 24px; display: flex; flex-direction: column; gap: 4px; }
+    .collection-body h3 { font-family: var(--serif); font-weight: 500; font-size: 30px; line-height: 38px; color: var(--cream); }
+    .collection-body p { font-size: 13px; line-height: 20px; color: var(--cream-2); letter-spacing: 0.1px; }
+    .collection-body .text-link { color: var(--cream); margin-top: 8px; align-self: flex-start; font-size: 12px; letter-spacing: 1.2px; padding-bottom: 5px; }
+    .c1 { background: linear-gradient(160deg, #641e2b, #3a1118); }
+    .c2 { background: linear-gradient(160deg, #1f5b52, #0f2e29); }
+    .c3 { background: linear-gradient(160deg, #a13a3a, #5e1d1d); }
+    .c4 { background: linear-gradient(160deg, #6c7d5c, #36402d); }
+
+    /* ---------- 6. BESTSELLING ---------- */
+    .bestsellers { background: var(--cream-3); border-top: 1px solid var(--line-2); padding: 81px 60px 80px; }
+    .bestsellers .inner { max-width: 1320px; margin: 0 auto; padding: 0 48px; }
+    .bestsellers .section-head { margin-bottom: 48px; }
+    .bestsellers .sub { max-width: 672px; padding: 0 52px; }
+    .product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; align-items: stretch; }
+    .product {
+      background: var(--cream); border: 1px solid var(--line-2); border-radius: 2px;
+      display: flex; flex-direction: column; overflow: hidden;
+    }
+    .product-media { position: relative; aspect-ratio: 3 / 4; background: var(--cream-2); }
+    .product-media .img-placeholder { position: absolute; inset: 0; }
+    .badge {
+      position: absolute; top: 16px; left: 16px; z-index: 2;
+      background: var(--white); border: 1px solid var(--gold); border-radius: 2px;
+      padding: 5px 9px; font-size: 11px; font-weight: 500; letter-spacing: 1.6px; text-transform: uppercase; color: var(--maroon);
+    }
+    .wishlist {
+      position: absolute; top: 16px; right: 16px; z-index: 2;
+      width: 36px; height: 36px; border-radius: 9999px;
+      background: var(--white); border: 1px solid var(--line-2);
+      display: flex; align-items: center; justify-content: center; color: var(--maroon);
+      transition: background 0.2s;
+    }
+    .wishlist:hover { background: var(--cream-2); }
+    .wishlist svg { width: 16px; height: 16px; }
+    .product-body { padding: 24px; display: flex; flex-direction: column; gap: 16px; flex: 1; }
+    .product-info { display: flex; flex-direction: column; gap: 4px; }
+    .product-info h3 { font-family: var(--serif); font-weight: 600; font-size: 22px; line-height: 28px; color: var(--ink); }
+    .price { display: flex; align-items: baseline; gap: 8px; }
+    .price-now { font-size: 16px; line-height: 26px; font-weight: 500; color: var(--maroon); }
+    .price-was { font-size: 13px; line-height: 20px; color: var(--muted); text-decoration: line-through; }
+    .add-cart { margin-top: auto; width: 100%; padding: 16px 24px; background: var(--maroon); color: var(--cream); border-radius: 2px; font-size: 12px; font-weight: 500; letter-spacing: 1.2px; text-transform: uppercase; transition: background 0.2s; }
+    .add-cart:hover { background: #4d1620; }
+    .center-action { display: flex; justify-content: center; margin-top: 48px; }
+
+    /* ---------- 7. HERITAGE ---------- */
+    .heritage { background: var(--cream-2); border-top: 1px solid var(--line); padding: 81px 108px 80px; }
+    .heritage-grid, .bridal-grid, .heritage .container { }
+    .split { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 64px; align-items: center; }
+    .split .left { grid-column: 1 / span 6; }
+    .split .right { grid-column: 7 / span 6; display: flex; flex-direction: column; gap: 24px; }
+    .heritage .frame { background: var(--cream); border-color: rgba(184,154,96,0.6); }
+    .heritage-img { aspect-ratio: 4 / 3; background: linear-gradient(135deg, #4a3a2c 0%, #8a6d44 55%, #c9ad74 100%); }
+    .heritage h2 { font-family: var(--serif); font-weight: 500; font-size: 40px; line-height: 48px; letter-spacing: -0.25px; color: var(--ink); }
+    .heritage p.body-1 { font-size: 16px; line-height: 26px; color: var(--muted); }
+    .heritage p.body-2 { font-size: 14px; line-height: 22px; color: var(--muted); }
+
+    /* ---------- 8. BRIDAL FEATURE ---------- */
+    .bridal {
+      position: relative; background: var(--ink); overflow: hidden;
+      min-height: 520px; display: flex; align-items: center; padding: 16px 60px;
+    }
+    .bridal::before {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(135deg, #5e1d1d 0%, #641e2b 40%, #2b2420 100%);
+      opacity: 0.85;
+    }
+    .bridal::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(to right, rgba(41,37,34,0.95), rgba(41,37,34,0.3) 60%, rgba(41,37,34,0.75));
+    }
+    .bridal-content { position: relative; z-index: 1; max-width: 1320px; width: 100%; margin: 0 auto; padding: 80px 48px; }
+    .bridal-inner { display: flex; flex-direction: column; gap: 24px; max-width: 576px; }
+    .bridal .eyebrow { color: var(--cream-2); }
+    .bridal h2 { font-family: var(--serif-display); font-weight: 500; font-size: 56px; line-height: 64px; letter-spacing: -0.5px; color: var(--cream); }
+    .bridal p { font-size: 16px; line-height: 26px; color: var(--cream-2); max-width: 576px; }
+    .bridal .btn-cream { align-self: flex-start; background: var(--cream); color: var(--maroon); border: 1px solid var(--gold); padding: 17px 33px; }
+    .bridal .btn-cream:hover { background: var(--cream-2); }
+
+    /* ---------- 9. TESTIMONIALS ---------- */
+    .testimonials { background: var(--cream); padding: 80px 60px; }
+    .testimonials .inner { max-width: 1320px; margin: 0 auto; padding: 0 48px; }
+    .testimonial-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .testimonial {
+      background: var(--cream-3); border: 1px solid var(--line); border-radius: 2px;
+      padding: 33px; display: flex; flex-direction: column; gap: 24px;
+    }
+    .stars { display: flex; gap: 4px; color: var(--gold); }
+    .stars svg { width: 14px; height: 14px; fill: currentColor; }
+    .testimonial blockquote { font-size: 14px; line-height: 22px; color: var(--ink); flex: 1; }
+    .testimonial footer { border-top: 1px solid var(--line-2); padding-top: 9px; }
+    .testimonial footer h3 { font-family: var(--serif); font-weight: 600; font-size: 22px; line-height: 28px; color: var(--ink); }
+    .testimonial footer p { font-size: 13px; line-height: 20px; color: var(--muted); letter-spacing: 0.1px; }
+
+    /* ---------- 10. NEWSLETTER ---------- */
+    .newsletter { background: var(--cream-2); border-top: 1px solid var(--line); padding: 81px 24px 80px; }
+    .newsletter-inner { max-width: 768px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center; }
+    .newsletter-inner p { max-width: 576px; font-size: 16px; line-height: 26px; color: var(--muted); }
+    .subscribe-form { width: 100%; max-width: 640px; display: flex; flex-direction: column; gap: 12px; padding-top: 8px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+    .field { display: flex; flex-direction: column; text-align: left; }
+    .field input {
+      width: 100%; background: var(--white); border: 1px solid var(--line); border-radius: 2px;
+      padding: 16px 17px; font: 14px var(--sans); color: var(--ink); outline: none;
+      transition: border-color 0.2s;
+    }
+    .field input::placeholder { color: var(--muted); opacity: 1; }
+    .field input:focus { border-color: var(--gold); }
+    .form-actions { display: flex; justify-content: center; }
+    .subscribe-btn { background: var(--maroon); color: var(--cream); padding: 16px 32px; border-radius: 2px; font-size: 13px; font-weight: 500; letter-spacing: 1.3px; text-transform: uppercase; min-width: 200px; transition: background 0.2s; }
+    .subscribe-btn:hover { background: #4d1620; }
+    .subscribe-btn:disabled { opacity: 0.6; cursor: wait; }
+    .form-message { min-height: 20px; font-size: 14px; color: var(--muted); text-align: center; }
+    .form-message.success { color: #2e6b3a; }
+    .form-message.error { color: #9a2a2a; }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 1200px) {
+      .hero, .highlights, .heritage, .bridal { padding-left: 48px; padding-right: 48px; }
+      .collections, .bestsellers, .testimonials { padding-left: 32px; padding-right: 32px; }
+      .collections .inner, .bestsellers .inner, .testimonials .inner { padding: 0 24px; }
+      .bridal-content { padding: 80px 24px; }
+    }
+    @media (max-width: 1024px) {
+      .hero-grid, .split { grid-template-columns: 1fr; row-gap: 48px; }
+      .hero-left, .hero-right, .split .left, .split .right { grid-column: 1 / -1; }
+      .hero-right { padding-left: 0; display: flex; justify-content: center; }
+      .hero-left h1, .heading-xl, .bridal h2 { font-size: 46px; line-height: 54px; }
+      .highlights-grid { grid-template-columns: repeat(2, 1fr); row-gap: 32px; }
+      .highlight:nth-child(3) { border-left: 0; padding-left: 0; }
+      .highlight:nth-child(n+2):not(:nth-child(3)) { padding-left: 25px; }
+      .collection-grid, .product-grid { grid-template-columns: repeat(2, 1fr); }
+      .testimonial-grid { grid-template-columns: 1fr; }
+      .bestsellers .sub { padding: 0; }
+    }
+    @media (max-width: 640px) {
+      .hero, .heritage, .highlights, .bridal { padding-left: 20px; padding-right: 20px; }
+      .collections, .bestsellers, .testimonials, .newsletter { padding-left: 20px; padding-right: 20px; }
+      .hero { padding-top: 40px; padding-bottom: 48px; }
+      .hero-left h1, .heading-xl, .bridal h2 { font-size: 38px; line-height: 46px; }
+      .heading-lg, .heritage h2 { font-size: 32px; line-height: 40px; }
+      .highlights-grid { grid-template-columns: 1fr; }
+      .highlight + .highlight, .highlight:nth-child(n+2):not(:nth-child(3)) { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 24px; }
+      .highlight { padding-right: 0; }
+      .collection-grid, .product-grid { grid-template-columns: 1fr; }
+      .collections .inner, .bestsellers .inner, .testimonials .inner { padding: 0; }
+      .heritage { padding-top: 56px; padding-bottom: 56px; }
+      .hero-cta { flex-direction: column; align-items: flex-start; gap: 16px; }
+      .hero-cta .btn { width: 100%; }
+      .hero-right { padding-left: 0; }
+      .bridal { min-height: auto; }
+      .bridal-content { padding: 64px 0; }
+      .bridal .btn-cream { width: 100%; }
+      .form-row { grid-template-columns: 1fr; }
+      .subscribe-btn { width: 100%; }
+      .bestsellers .sub { padding: 0 12px; }
+      .testimonial { padding: 24px; }
+      .center-action .btn-outline { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============ 3. HERO SECTION ============ -->
+  <section class="hero" id="hero">
+    <div class="container hero-grid">
+      <div class="hero-left">
+        <div class="eyebrow">The Art of Indian Heritage</div>
+        <h1>Elegance Woven<br />Through Generations.</h1>
+        <p class="lead">Discover the timeless beauty of authentic silk sarees, where every thread tells a story of tradition, artistry, and grace.</p>
+        <div class="hero-cta">
+          <a href="#collections" class="btn btn-primary">Explore Collection</a>
+          <a href="#heritage" class="text-link">Discover Our Heritage →</a>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="frame">
+          <div class="img-placeholder hero-img" role="img" aria-label="Elegant Indian woman wearing a traditional deep maroon Kanchipuram silk saree with antique gold zari border">
+            <span class="badge" style="top:auto;bottom:16px;left:16px;background:rgba(250,247,240,0.95);border-color:rgba(184,154,96,0.6);color:var(--ink);font-size:11px;letter-spacing:1.1px;padding:12px 17px 8px;">Handwoven with Tradition</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BRAND HIGHLIGHTS ============ -->
+  <section class="highlights" aria-label="Brand highlights">
+    <div class="container highlights-grid">
+      <div class="highlight">
+        <svg class="highlight-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+        <div>
+          <h3>Authentic Silk</h3>
+          <p>Carefully selected traditional silk.</p>
+        </div>
+      </div>
+      <div class="highlight">
+        <svg class="highlight-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 12c3-6 6 6 9 0s6 6 9 0"/><path d="M3 17c3-6 6 6 9 0s6 6 9 0"/></svg>
+        <div>
+          <h3>Handwoven<br />Craftsmanship</h3>
+          <p>Inspired by generations of artisans.</p>
+        </div>
+      </div>
+      <div class="highlight">
+        <svg class="highlight-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01z"/></svg>
+        <div>
+          <h3>Premium Quality</h3>
+          <p>Exceptional attention to every detail.</p>
+        </div>
+      </div>
+      <div class="highlight">
+        <svg class="highlight-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="3" y="9" width="18" height="4"/><path d="M5 13h14v8H5z"/><path d="M12 9v12"/></svg>
+        <div>
+          <h3>Elegant Delivery</h3>
+          <p>Beautifully packed for every occasion.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 5. SHOP BY COLLECTION ============ -->
+  <section class="collections" id="collections">
+    <div class="inner">
+      <div class="section-head">
+        <h2 class="heading-lg">Explore Our Collections</h2>
+        <p class="lead">Discover sarees that celebrate every occasion, tradition, and moment.</p>
+      </div>
+      <div class="collection-grid">
+        <a href="#" class="collection-card" aria-label="Kanchipuram Silks">
+          <div class="img-placeholder c1" aria-hidden="true"></div>
+          <div class="overlay"></div>
+          <div class="collection-body">
+            <h3>Kanchipuram Silks</h3>
+            <p>A timeless expression of South Indian craftsmanship.</p>
+            <span class="text-link">Explore Collection →</span>
+          </div>
+        </a>
+        <a href="#" class="collection-card" aria-label="Banarasi Silks">
+          <div class="img-placeholder c2" aria-hidden="true"></div>
+          <div class="overlay"></div>
+          <div class="collection-body">
+            <h3>Banarasi Silks</h3>
+            <p>Rich artistry woven into every thread.</p>
+            <span class="text-link">Explore Collection →</span>
+          </div>
+        </a>
+        <a href="#" class="collection-card" aria-label="Bridal Collection">
+          <div class="img-placeholder c3" aria-hidden="true"></div>
+          <div class="overlay"></div>
+          <div class="collection-body">
+            <h3>Bridal Collection</h3>
+            <p>For moments that deserve extraordinary elegance.</p>
+            <span class="text-link">Explore Collection →</span>
+          </div>
+        </a>
+        <a href="#" class="collection-card" aria-label="Soft Silk Sarees">
+          <div class="img-placeholder c4" aria-hidden="true"></div>
+          <div class="overlay"></div>
+          <div class="collection-body">
+            <h3>Soft Silk Sarees</h3>
+            <p>Everyday comfort with timeless sophistication.</p>
+            <span class="text-link">Explore Collection →</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 6. BESTSELLING SAREES ============ -->
+  <section class="bestsellers" id="bestsellers">
+    <div class="inner">
+      <div class="section-head">
+        <h2 class="heading-lg">Most Loved Creations</h2>
+        <p class="lead sub">Discover the sarees that have captured hearts through timeless beauty and exceptional craftsmanship.</p>
+      </div>
+      <div class="product-grid">
+        <article class="product">
+          <div class="product-media">
+            <div class="img-placeholder" style="background:linear-gradient(160deg,#641e2b,#2d0d13);" role="img" aria-label="Royal Maroon Kanchipuram Silk Saree"></div>
+            <span class="badge">Bestseller</span>
+            <button class="wishlist" aria-label="Add Royal Maroon Kanchipuram Silk Saree to wishlist">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-4.35-9.5-8.5C.8 9.3 2.6 5 6.5 5c2 0 3.5 1.2 4.5 2.5C12 6.2 13.5 5 15.5 5c3.9 0 5.7 4.3 4 7.5C19 16.65 12 21 12 21z"/></svg>
+            </button>
+          </div>
+          <div class="product-body">
+            <div class="product-info">
+              <h3>Royal Maroon<br />Kanchipuram Silk Saree</h3>
+              <div class="price"><span class="price-now">₹12,999</span><span class="price-was">₹15,499</span></div>
+            </div>
+            <button class="add-cart">Add to Cart</button>
+          </div>
+        </article>
+
+        <article class="product">
+          <div class="product-media">
+            <div class="img-placeholder" style="background:linear-gradient(160deg,#1f5b52,#0b2a25);" role="img" aria-label="Emerald Green Pure Silk Saree"></div>
+            <span class="badge">New</span>
+            <button class="wishlist" aria-label="Add Emerald Green Pure Silk Saree to wishlist">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-4.35-9.5-8.5C.8 9.3 2.6 5 6.5 5c2 0 3.5 1.2 4.5 2.5C12 6.2 13.5 5 15.5 5c3.9 0 5.7 4.3 4 7.5C19 16.65 12 21 12 21z"/></svg>
+            </button>
+          </div>
+          <div class="product-body">
+            <div class="product-info">
+              <h3>Emerald Green Pure Silk Saree</h3>
+              <div class="price"><span class="price-now">₹14,499</span><span class="price-was">₹16,999</span></div>
+            </div>
+            <button class="add-cart">Add to Cart</button>
+          </div>
+        </article>
+
+        <article class="product">
+          <div class="product-media">
+            <div class="img-placeholder" style="background:linear-gradient(160deg,#a13a3a,#4a1414);" role="img" aria-label="Traditional Bridal Red Silk Saree"></div>
+            <span class="badge">Bestseller</span>
+            <button class="wishlist" aria-label="Add Traditional Bridal Red Silk Saree to wishlist">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-4.35-9.5-8.5C.8 9.3 2.6 5 6.5 5c2 0 3.5 1.2 4.5 2.5C12 6.2 13.5 5 15.5 5c3.9 0 5.7 4.3 4 7.5C19 16.65 12 21 12 21z"/></svg>
+            </button>
+          </div>
+          <div class="product-body">
+            <div class="product-info">
+              <h3>Traditional Bridal Red Silk Saree</h3>
+              <div class="price"><span class="price-now">₹18,999</span><span class="price-was">₹21,500</span></div>
+            </div>
+            <button class="add-cart">Add to Cart</button>
+          </div>
+        </article>
+
+        <article class="product">
+          <div class="product-media">
+            <div class="img-placeholder" style="background:linear-gradient(160deg,#c9ad74,#7a5f30);" role="img" aria-label="Antique Gold Zari Silk Saree"></div>
+            <span class="badge">New</span>
+            <button class="wishlist" aria-label="Add Antique Gold Zari Silk Saree to wishlist">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-4.35-9.5-8.5C.8 9.3 2.6 5 6.5 5c2 0 3.5 1.2 4.5 2.5C12 6.2 13.5 5 15.5 5c3.9 0 5.7 4.3 4 7.5C19 16.65 12 21 12 21z"/></svg>
+            </button>
+          </div>
+          <div class="product-body">
+            <div class="product-info">
+              <h3>Antique Gold Zari Silk Saree</h3>
+              <div class="price"><span class="price-now">₹16,499</span><span class="price-was">₹18,999</span></div>
+            </div>
+            <button class="add-cart">Add to Cart</button>
+          </div>
+        </article>
+      </div>
+      <div class="center-action">
+        <a href="#" class="btn btn-outline">View All Sarees</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 7. HERITAGE / BRAND STORY ============ -->
+  <section class="heritage" id="heritage">
+    <div class="container split">
+      <div class="left">
+        <div class="frame">
+          <div class="img-placeholder heritage-img" role="img" aria-label="Master Indian handloom artisan weaving traditional silk and antique gold zari threads on a wooden loom"></div>
+        </div>
+      </div>
+      <div class="right">
+        <div class="eyebrow">Our Heritage</div>
+        <h2>Every Thread Carries a Story.</h2>
+        <p class="body-1">Behind every silk saree lies a legacy of patience, passion, and craftsmanship. Inspired by India's rich weaving traditions, we celebrate the artisans who transform delicate threads into timeless works of art.</p>
+        <p class="body-2">From intricate zari patterns to luxurious silk textures, every creation reflects the beauty of heritage and the elegance of tradition.</p>
+        <div style="padding-top:8px;">
+          <a href="#" class="text-link">Discover Our Story →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 8. BRIDAL COLLECTION FEATURE ============ -->
+  <section class="bridal" id="bridal">
+    <div class="bridal-content">
+      <div class="bridal-inner">
+        <div class="eyebrow">Made for your most beautiful moments</div>
+        <h2>The Bridal<br />Silk Collection</h2>
+        <p>Celebrate the beginning of forever with sarees woven to become part of your most treasured memories.</p>
+        <a href="#" class="btn btn-cream">Explore Bridal Collection</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 9. CUSTOMER TESTIMONIALS ============ -->
+  <section class="testimonials" id="testimonials">
+    <div class="inner">
+      <div class="section-head">
+        <h2 class="heading-lg">Stories Woven with Love</h2>
+        <p class="lead">Experiences shared by those who cherish timeless elegance.</p>
+      </div>
+      <div class="testimonial-grid">
+        <article class="testimonial">
+          <div class="stars" aria-label="5 out of 5 stars">
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01z"/></svg>
+          </div>
+          <blockquote>"The saree was absolutely beautiful. The silk quality, zari detailing, and packaging exceeded my expectations."</blockquote>
+          <footer>
+            <h3>Ananya Deshmukh</h3>
+            <p>Mumbai, India</p>
+          </footer>
+        </article>
+
+        <article class="testimonial">
+          <div class="stars" aria-label="5 out of 5 stars">
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01z"/></svg>
+          </div>
+          <blockquote>"A perfect choice for my wedding. The craftsmanship and finishing were truly exceptional."</blockquote>
+          <footer>
+            <h3>Meenakshi Iyer</h3>
+            <p>Chennai, India</p>
+          </footer>
+        </article>
+
+        <article class="testimonial">
+          <div class="stars" aria-label="5 out of 5 stars">
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01z"/></svg>
+          </div>
+          <blockquote>"Beautiful traditional collections with a premium shopping experience. I will definitely shop again."</blockquote>
+          <footer>
+            <h3>Kavya Nair</h3>
+            <p>Bengaluru, India</p>
+          </footer>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 10. NEWSLETTER SUBSCRIPTION ============ -->
+  <section class="newsletter" id="newsletter">
+    <div class="newsletter-inner">
+      <h2 class="heading-lg">Stay Connected with Timeless Elegance.</h2>
+      <p>Be the first to discover new collections, exclusive launches, and stories from the world of silk.</p>
+
+      <form class="subscribe-form" id="subscribeForm" novalidate>
+        <div class="form-row">
+          <div class="field">
+            <input type="text" id="name" name="name" placeholder="Your name" autocomplete="name" required />
+          </div>
+          <div class="field">
+            <input type="email" id="email" name="email" placeholder="Enter your email address" autocomplete="email" required />
+          </div>
+          <div class="field">
+            <input type="tel" id="phone" name="phone" placeholder="Phone number" autocomplete="tel" required />
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="subscribe-btn" id="submitBtn">Subscribe</button>
+        </div>
+        <p class="form-message" id="formMessage" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <script>
+    // ---- Apps Script Web App URL (deployed Code.gs) ----
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxbnWn9EEbh8hczjW-4lXIV0NnpWAo7BpO_gDpJMmWhAw6HRP-JCwA_R8uV188ZHVEfpg/exec";
+
+    const form = document.getElementById("subscribeForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const message = document.getElementById("formMessage");
+
+    function setMessage(text, type) {
+      message.textContent = text;
+      message.className = "form-message" + (type ? " " + type : "");
+    }
+
+    function showSuccess() {
+      setMessage("Thank you for subscribing. Welcome to the world of silk.", "success");
+      form.reset();
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Subscribe";
+    }
+
+    function showError() {
+      setMessage("Something went wrong. Please try again.", "error");
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Subscribe";
+    }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const name  = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+
+      if (!name || !email || !phone) {
+        setMessage("Please fill in your name, email, and phone number.", "error");
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        setMessage("Please enter a valid email address.", "error");
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Submitting…";
+      setMessage("");
+
+      const url = SCRIPT_URL + "?" + new URLSearchParams({ name: name, email: email, phone: phone });
+
+      fetch(url, { method: "GET", mode: "no-cors" })
+        .then(() => showSuccess())
+        .catch(() => showError());
+    });
+  </script>
+</body>
+</html>
